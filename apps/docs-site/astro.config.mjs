@@ -19,10 +19,10 @@ export default defineConfig({
 			favicon: '/favicon.svg',
 			customCss: ['./src/styles/corridor.css'],
 			social: [
-				{ icon: 'github', label: 'GitHub', href: 'https://github.com/Udoka-AM/corridorHub' },
+				{ icon: 'github', label: 'GitHub', href: 'https://github.com/CorridorHub/corridorHub' },
 			],
 			editLink: {
-				baseUrl: 'https://github.com/Udoka-AM/corridorHub/edit/main/apps/docs-site/',
+				baseUrl: 'https://github.com/CorridorHub/corridorHub/edit/main/apps/docs-site/',
 			},
 			sidebar: [
 				{
