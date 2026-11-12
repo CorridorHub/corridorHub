@@ -84,7 +84,7 @@ docs/              ARCHITECTURE.md (authoritative) · this file
 
 ```bash
 pnpm install
-pnpm test                 # 145 tests, 18 files, no network
+pnpm test                 # 298 tests, 31 files, no network
 pnpm typecheck            # tsc -b
 pnpm stellar:wallets      # create and fund two testnet vaults (Friendbot)
 pnpm stellar:smoke        # a real payment, reference read back off Horizon
@@ -108,7 +108,7 @@ Verified by audit on 17 Oct 2026. "Run" means a script exercised it against Stel
 | Account creation and funding, balance reporting | `scripts/stellar-wallets.ts` | Friendbot |
 | Horizon observation of watched accounts, reconciled against the ledger | `recon` · `scripts/watch-report.ts` | Runs; see the caveat in §5 |
 
-### Built and unit-tested (128 tests, 16 files)
+### Built and unit-tested (128 tests, 16 files at this audit; 298 across 31 files today)
 
 | Capability | Package | Tests |
 |---|---|---|
