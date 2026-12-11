@@ -1,6 +1,6 @@
 ---
 title: "Corridor"
-description: "The payment ledger and router licensed payment companies run on their own keys: cross-border stablecoin payouts on Stellar, exactly once, with books that match the chain."
+description: "The payment ledger and router licensed payment companies run on their own keys: cross-border stablecoin payouts settled on Tempo and on Stellar, exactly once, with books that match the chain."
 sidebar:
   label: "Introduction"
 ---
@@ -14,7 +14,7 @@ import Warning from '../../components/Warning.astro';
 
 Corridor is the payment ledger and router that **licensed payment companies** run in their own environment, on their own keys. It runs cross-border stablecoin payouts across the anchors and providers a company already uses, **exactly once**, and keeps **one set of books that matches the chain**, from the customer's funding to the beneficiary's bank credit.
 
-**Stellar is the settlement hub.** Corridor doesn't hold money, provide liquidity or carry licences — anchors and licensed operators do that, and Corridor runs payouts across them.
+**One engine, two settlement networks.** Corridor runs on **Tempo**, where it has delivered real local currency on mainnet, and on **Stellar**, where the Stellar-native Hub and the Ramp API run end to end on testnet. Corridor doesn't hold money, provide liquidity or carry licences — anchors and licensed operators do that, and Corridor runs payouts across them.
 
 <Note>
 
@@ -24,13 +24,15 @@ Corridor is software, not a custodian or a money transmitter. It runs in the cus
 
 ## What runs today
 
-A payout runs end to end on **Stellar testnet**: the route planner picks the legs, the saga engine funds the anchor order exactly once, and the double-entry ledger closes with no invariant violations.
+On **Tempo mainnet**, Corridor has moved real money: ₦3,891.48 reached a Nigerian bank account 74 seconds after 2.90 USDC.e left a vault, on 11 October 2026.
+
+On **Stellar testnet**, a payout runs end to end: the route planner picks the legs, the saga engine funds the anchor order exactly once, and the double-entry ledger closes with no invariant violations. These pages document that Stellar-native build — the Hub and the Ramp API — while Tempo's build lives in [its own repository](https://github.com/Udoka-AM/corridor).
 
 <CardGroup cols={4}>
 
 <Card title="32 bytes" icon="fingerprint" href="/architecture/corridor-reference">
 
-One reference, carried whole in Stellar's `MEMO_HASH`, which is exactly 32 bytes.
+One reference, carried whole in the transaction's own memo. On Stellar, `MEMO_HASH` is exactly 32 bytes.
 
 </Card>
 <Card title="7 dp" icon="scale" href="/decisions/0012-seven-decimal-ledger">
@@ -55,7 +57,7 @@ Reproduce it with `pnpm stellar:wallets && pnpm stellar:smoke`, then `pnpm stell
 
 <Warning>
 
-**No anchor is signed yet**, so no real local currency has moved on Stellar. SEP-6 collections are unimplemented, the `cctp.transfer` leg is declared in the route graph but not written, the MGUSD, PYUSD and USDT issuers are unset pending verification, and there is no treasury console. [Roadmap](/status/roadmap) says what is next; [Evidence](/status/evidence) says what has actually run.
+**On Stellar, no anchor is signed yet**, so no real local currency has moved there and nothing has run on Stellar mainnet. SEP-6 collections are unimplemented, the read-only reconciler has no entry point, and the MGUSD, PYUSD and USDT issuers are unset pending verification. The mainnet delivery above is Tempo's, not Stellar's. [Roadmap](/status/roadmap) says what is next; [Evidence](/status/evidence) says what has actually run, network by network.
 
 </Warning>
 
@@ -65,16 +67,16 @@ Licensed remittance operators, payout companies, PSPs and business-FX firms that
 
 ## How it works
 
-<Frame caption="Every flow is a collection into the Stellar hub or a payout out of it.">
+<Frame caption="Every flow is a collection into the settlement hub or a payout out of it. On the Stellar deployment, that hub is a Stellar account.">
 
 <img className="block dark:hidden" src="/images/diagrams/hub-and-spoke-light.svg" alt="Hub and spoke network with the Stellar hub at the centre" />
 <img className="hidden dark:block" src="/images/diagrams/hub-and-spoke-dark.svg" alt="Hub and spoke network with the Stellar hub at the centre" />
 
 </Frame>
 
-Every flow is either a **collection** into the Stellar hub or a **payout** out of it. A diaspora transfer into Nairobi is a euro collection followed by a shilling payout; a Nigerian importer paying a supplier in Shenzhen is a naira collection followed by a yuan payout.
+Every flow is either a **collection** into the hub or a **payout** out of it. A diaspora transfer into Nairobi is a euro collection followed by a shilling payout; a Nigerian importer paying a supplier in Shenzhen is a naira collection followed by a yuan payout.
 
-Because anchors settle on Stellar itself, the common payout path has no bridge in it at all, and because every anchor speaks the same SEPs, adding a corridor is a domain and an asset rather than an integration: **N integrations instead of N×N corridors**.
+On Stellar, anchors settle on the hub itself, so the common payout path has no bridge in it at all, and because every anchor speaks the same SEPs, adding a corridor is a domain and an asset rather than an integration: **N integrations instead of N×N corridors**.
 
 Each payout is a durable saga. Every external step is recorded before Corridor waits on it, every movement is booked from the transaction that caused it, and the same 32-byte reference rides every leg.
 
@@ -127,6 +129,6 @@ Twelve records: the context, the decision, the consequences, the alternatives re
 
 <Tip>
 
-Corridor's earlier prototype settled on Tempo and paid ₦3,891.48 into a Nigerian bank account 74 seconds after 2.90 USDC.e left a vault on 11 October 2026. That build lives in its own repository and is kept as [evidence of the prototype](/status/evidence#the-prototype-on-tempo). Stellar is Corridor's home from here.
+On Tempo, Corridor paid ₦3,891.48 into a Nigerian bank account 74 seconds after 2.90 USDC.e left a vault, on 11 October 2026, on mainnet. That build lives in [its own repository](https://github.com/Udoka-AM/corridor); the run is on the [Evidence](/status/evidence#tempo-mainnet) page. This site documents the Stellar-native Hub and Ramp built alongside it.
 
 </Tip>

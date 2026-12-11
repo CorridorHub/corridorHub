@@ -1,13 +1,13 @@
 ---
-title: "Stellar and the spokes"
-description: "Stellar settles and anchors pay local currency. Other chains appear only as inflows and for the one corridor whose licensed partner has not arrived on Stellar yet."
+title: "Networks and spokes"
+description: "Corridor settles on Tempo and on Stellar. In this build Stellar is the hub, anchors pay local currency, and other chains appear as inflows and for the one corridor whose licensed partner has not arrived on Stellar yet."
 ---
 
 import Card from '../../../components/Card.astro';
 import CardGroup from '../../../components/CardGroup.astro';
 import Frame from '../../../components/Frame.astro';
 
-Corridor settles in one place. **Stellar is the hub**, anchors are the fiat spokes and they settle on the hub itself, so the common payout path has no bridge in it at all. Everything is reconciled by the same 32-byte Corridor Reference.
+Corridor settles on two networks: **Tempo**, where it runs on mainnet, and **Stellar**, which this site documents. Within a deployment it settles in one place — here **Stellar is the hub**, anchors are the fiat spokes and they settle on the hub itself, so the common payout path has no bridge in it at all. Everything is reconciled by the same 32-byte Corridor Reference.
 
 <Frame caption="Fig. 03 · The Stellar hub with anchors settling on it directly, and USDC inflows from Base and Solana over CCTP.">
 
@@ -21,6 +21,11 @@ Corridor settles in one place. **Stellar is the hub**, anchors are the fiat spok
 <Card title="Stellar" img="/images/chains/stellar.svg" href="/integrations/stellar">
 
 **Settlement hub.** USDC balances, the reference carried whole in `MEMO_HASH`, 7-decimal amounts, a Horizon observer that resumes from a cursor.
+
+</Card>
+<Card title="Tempo" icon="zap" href="https://github.com/Udoka-AM/corridor">
+
+**Where Corridor runs on mainnet.** Stripe and Paradigm's payments chain, and the network that has delivered real naira to a bank account. Its build is a separate repository.
 
 </Card>
 <Card title="Anchors" icon="plug" href="/integrations/sep-anchors">

@@ -4,7 +4,7 @@
 
 Corridor is the payment ledger and router that licensed payment companies run in their own environment, on their own keys. It runs stablecoin payouts across the anchors and providers a company already uses, exactly once, and keeps one set of books that matches the chain.
 
-Stellar is the settlement hub.
+Corridor runs on two settlement networks: **Tempo**, where it has delivered real local currency on mainnet, and **Stellar**, which this repository is built for.
 
 ---
 
@@ -21,7 +21,7 @@ ledger 5241532 · 2026-10-17T10:00:47Z
 
 Reproduce it with `pnpm stellar:wallets && pnpm stellar:smoke`, then `pnpm stellar:payout` for the full saga. For the SEP path against a server Corridor does not control, `./examples/anchor/up.sh` brings up Stellar's own Anchor Platform as a receiving SEP-31 anchor and the same payout runs against it. 298 tests cover the venue, the planner, the ledger, the saga, the SEP anchor adapter, Ramp and its SDK, the CCTP and Tron lanes, the signers and the treasury console.
 
-Corridor's earlier prototype settled on Tempo, and paid ₦3,891.48 into a Nigerian bank account 74 seconds after 2.90 USDC.e left a vault on 11 October 2026. That build lives in its own repository; Stellar is Corridor's home from here.
+On Tempo, Corridor paid ₦3,891.48 into a Nigerian bank account 74 seconds after 2.90 USDC.e left a vault, on 11 October 2026, on mainnet. That build lives in its own repository (github.com/Udoka-AM/corridor); this one is the Stellar-native Hub and Ramp, built alongside it to reach the Stellar ecosystem.
 
 ## The problem
 

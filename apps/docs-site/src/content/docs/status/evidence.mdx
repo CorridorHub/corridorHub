@@ -1,6 +1,6 @@
 ---
 title: "Evidence"
-description: "Every transaction behind Corridor's claims: two Stellar testnet runs on 17 October 2026, both reproducible with one command, plus the prototype's live mainnet payout, labelled as the prototype's."
+description: "Every transaction behind Corridor's claims, network by network: a live mainnet payout on Tempo that delivered naira to a bank account, and two Stellar testnet runs reproducible with one command."
 ---
 
 import Card from '../../../components/Card.astro';
@@ -13,7 +13,7 @@ Every claim in this documentation can be checked. This page lists what has actua
 
 <Warning>
 
-**Nothing has run on Stellar mainnet, and no anchor is signed**, so no real local currency has moved on Stellar. The runs below are on Stellar testnet with a mock anchor. The one run against real money is the prototype's, on Tempo, and it is labelled as such.
+**Read the network label on every claim.** Corridor has delivered real local currency on **Tempo mainnet** ([below](#tempo-mainnet)). On **Stellar**, nothing has run on mainnet and no anchor is signed, so no real local currency has moved there: the Stellar runs are on testnet against a mock anchor and against Stellar's own Anchor Platform. The two are never merged into one claim.
 
 </Warning>
 
@@ -135,11 +135,11 @@ CORRIDOR_WATCH=GABC…,GDEF… pnpm watch:report
 
 It is covered by five tests in `packages/recon/src/readonly.test.ts` — reference matching, heuristic matching, short, missing and unexpected — and has not been run against a design partner's production accounts, because there is no design partner yet.
 
-## The prototype, on Tempo
+## Tempo mainnet
 
-Corridor's earlier prototype settled on **Tempo** and reached its payout rails through bespoke provider APIs. It is a different repository and a different build; its result is kept here because it is where the saga engine, the ledger and the reconciliation matcher were proven against real money.
+Corridor's Tempo build settles on **Tempo** and reaches its payout rails through provider APIs. It is a different repository from this one — the Stellar-native Hub and Ramp are documented here, Tempo's build lives at [github.com/Udoka-AM/corridor](https://github.com/Udoka-AM/corridor) — and it is where the saga engine, the ledger and the reconciliation matcher were proven against real money.
 
-On **11 October 2026**, the prototype moved real money end to end: **2.90 USDC.e on Tempo became ₦3,891.48 in a Nigerian bank account in 74 seconds**. It went Tempo to Base and Base to Solana through Across, then Paj paid out in naira. The payout was funded by the founder and paid into the founder's own account.
+On **11 October 2026**, it moved real money end to end: **2.90 USDC.e on Tempo became ₦3,891.48 in a Nigerian bank account in 74 seconds**. It went Tempo to Base and Base to Solana through Across, then Paj paid out in naira. The payout was funded by the founder and paid into the founder's own account.
 
 <CardGroup cols={3}>
 
@@ -172,7 +172,7 @@ The reference was `0x020114280001a129e6df26764eac2e71fbadc2fb0d81d995c61e2bfb849
 
 <Info>
 
-**What carries over and what does not.** The reference codec, the ledger, the saga engine, the partner interface and the reconciliation matcher are the same code, now on Stellar. The Tempo, Across, Zcash and NEAR packages were deleted rather than left dormant, and the prototype's treasury console was removed rather than left reporting a chain this build no longer settles on. Stellar is Corridor's home from here.
+**What the two builds share.** The reference codec, the ledger, the saga engine, the partner interface and the reconciliation matcher are the same design in both. This repository is the Stellar-native one, so it carries no Tempo, Across, Zcash or NEAR packages: those live in the Tempo build rather than sitting dormant here. Corridor runs on Tempo today and reaches the Stellar ecosystem through the Hub and the Ramp API documented on this site.
 
 </Info>
 

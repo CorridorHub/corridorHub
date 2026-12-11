@@ -1,6 +1,6 @@
 ---
 title: "What Corridor is"
-description: "The product, who it serves, what it replaces, and the state of every capability on Stellar testnet and in the test suite."
+description: "The product, who it serves, what it replaces, and the state of every capability on Tempo mainnet, on Stellar testnet and in the test suite."
 ---
 
 import Card from '../../../components/Card.astro';
@@ -10,9 +10,9 @@ import CardGroup from '../../../components/CardGroup.astro';
 
 Corridor is the payment ledger and router a licensed payment company **runs itself, on its own keys**. It doesn't hold funds, provide liquidity or carry licences; it runs payouts across the anchors and providers that do, exactly once, and keeps books that match the chain.
 
-A single EUR → KES payout crosses a bank collection, a stablecoin issuer, an anchor and the beneficiary's bank, each with its own identifier. Corridor follows it through all of it with a 32-byte **Corridor Reference** carried in Stellar's `MEMO_HASH`, matches it from funding to bank credit, and puts everything that did not match in an exceptions queue.
+A single EUR → KES payout crosses a bank collection, a stablecoin issuer, an anchor and the beneficiary's bank, each with its own identifier. Corridor follows it through all of it with a 32-byte **Corridor Reference** carried in the settlement transaction's own memo — on Stellar, `MEMO_HASH` is exactly 32 bytes wide — matches it from funding to bank credit, and puts everything that did not match in an exceptions queue.
 
-When Corridor runs a payout, it settles on **Stellar** and pays out through the anchor that serves the destination. Customers start **read-only**: Corridor watches the Stellar accounts they already run and matches their own payout records, with no keys and nothing moving.
+Corridor settles on two networks. On **Tempo** it has already delivered local currency on mainnet; on **Stellar** it settles on the hub account and pays out through the anchor that serves the destination, running end to end on testnet. These pages document the Stellar-native build. Customers start **read-only** either way: Corridor watches the accounts they already run and matches their own payout records, with no keys and nothing moving.
 
 ## Who it serves
 

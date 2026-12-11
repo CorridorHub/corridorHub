@@ -9,7 +9,7 @@ export default defineConfig({
 		starlight({
 			title: 'Corridor Finance',
 			description:
-				'Payout infrastructure for money moving into and out of Africa. One settlement engine, run self-hosted as Corridor Hub or called as the hosted Corridor Ramp API, settling on Stellar.',
+				'Payout infrastructure for money moving into and out of Africa. One settlement engine on two networks: live on Tempo mainnet, and reaching the Stellar ecosystem through Corridor Hub and the hosted Corridor Ramp API.',
 			logo: {
 				light: './public/logo/light.svg',
 				dark: './public/logo/dark.svg',
