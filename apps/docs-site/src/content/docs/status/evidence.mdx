@@ -13,7 +13,7 @@ Every claim in this documentation can be checked. This page lists what has actua
 
 <Warning>
 
-**Read the network label on every claim.** Corridor has delivered real local currency on **Tempo mainnet** ([below](#tempo-mainnet)). On **Stellar**, nothing has run on mainnet and no anchor is signed, so no real local currency has moved there: the Stellar runs are on testnet against a mock anchor and against Stellar's own Anchor Platform. The two are never merged into one claim.
+**Read the network label on every claim.** Corridor has delivered real local currency on **Tempo mainnet** ([below](#tempo-mainnet)). On **Stellar**, only the reference has run on mainnet ([below](#stellar-mainnet)) and no anchor is signed, so no real local currency has moved there: the Stellar runs are on testnet against a mock anchor and against Stellar's own Anchor Platform. The two are never merged into one claim.
 
 </Warning>
 
@@ -135,6 +135,33 @@ CORRIDOR_WATCH=GABC…,GDEF… pnpm watch:report
 
 It is covered by five tests in `packages/recon/src/readonly.test.ts` — reference matching, heuristic matching, short, missing and unexpected — and has not been run against a design partner's production accounts, because there is no design partner yet.
 
+## Stellar mainnet
+
+One run, on **29 December 2026**, and it proves exactly one thing: a Corridor Reference survives a real transaction on the public network.
+
+`CORRIDOR_NETWORK=mainnet pnpm stellar:smoke` paid 0.1 XLM between two Corridor vaults on pubnet with the reference as its `MEMO_HASH`, then read the payment back off Horizon and decoded the reference out of it.
+
+```text
+reference 0x020114290001a2c0569b677827b6ac027a985eec21c6cf255f57adc69f596e1f
+sent 0.1 XLM   → stellar.expert/explorer/public/tx/d397555f…e9fd10
+read back 0.1 XLM with the same reference, decoded out of MEMO_HASH
+ledger 66246348 · 2026-12-29T05:47:15Z · fee 0.00001 XLM
+```
+
+| What | Result | Transaction |
+|---|---|---|
+| Reference in `MEMO_HASH` on Stellar mainnet, read back off Horizon and decoded whole | `memo_type: hash`, exactly 32 bytes, hex identical to the reference | [d397555f…](https://stellar.expert/explorer/public/tx/d397555f34e994af79375502714a18b16b389ab4b45a227fd55c4df58ce9fd10) |
+
+Verify it without trusting this page — Horizon will answer anyone:
+
+```bash
+curl -s https://horizon.stellar.org/transactions/d397555f34e994af79375502714a18b16b389ab4b45a227fd55c4df58ce9fd10 | jq '.memo_type, .memo, .ledger, .successful'
+```
+
+The `memo` comes back base64; decoded it is the 32 bytes above, byte for byte.
+
+**What this does not show.** No payout ran on mainnet, no anchor was involved, and no local currency moved. The only mainnet money here is 0.1 XLM moving between two accounts that Corridor controls, which is why it sits in its own section rather than under a payout claim.
+
 ## Tempo mainnet
 
 Corridor's Tempo build settles on **Tempo** and reaches its payout rails through provider APIs. It is a different repository from this one — the Stellar-native Hub and Ramp are documented here, Tempo's build lives at [github.com/Udoka-AM/corridor](https://github.com/Udoka-AM/corridor) — and it is where the saga engine, the ledger and the reconciliation matcher were proven against real money.
@@ -181,10 +208,10 @@ The reference was `0x020114280001a129e6df26764eac2e71fbadc2fb0d81d995c61e2bfb849
 Stated here so nothing has to be inferred from an absence.
 
 - **No signed anchor**, so no real local currency has moved on Stellar. The SEP path has run against Stellar's own Anchor Platform locally, not against a licensed anchor.
-- **No mainnet run.** Code paths are identical; nothing has run on Stellar mainnet.
+- **No mainnet payout.** The reference ran on Stellar mainnet; no payout, anchor or local currency has.
 - **No SEP-6 collection**, anywhere.
 - **No `cctp.transfer`**, so no Stellar → Solana movement has happened.
 - **No `stellar.pathPayment`**, so no on-ledger FX has run.
-- **No treasury console**, for Stellar.
+- **No recorded console run.** The treasury console is built (`pnpm console:serve`), but no run of it is evidenced here.
 
 See [Roadmap](/status/roadmap) for what would change each of those.

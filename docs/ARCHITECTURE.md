@@ -247,7 +247,7 @@ Chain-side reconciliation stays with `pnpm watch:report`. Matching Horizon again
 
 | Component | Mainnet | Testnet |
 |---|---|---|
-| Stellar | Code paths identical; no mainnet run yet | Live: payments with references, read back off Horizon |
+| Stellar | Reference proven on mainnet (ledger 66246348); no payout there yet | Live: payments with references, read back off Horizon |
 | Anchors | None signed | `MockPartner` with the same lifecycle and signed webhooks; `SepAnchor` against Stellar's Anchor Platform, run locally, and against a stubbed anchor in tests |
 | CCTP | Leg not built | `bridge.simulated` with the same bookings |
 | Solana / Base | Carried over from the prototype for the naira corridor | Devnet |

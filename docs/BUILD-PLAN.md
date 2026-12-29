@@ -131,7 +131,7 @@ Everything below is a real gap, and each is stated in the README, the architectu
 | Gap | Why it is open | What it would take |
 |---|---|---|
 | **No signed anchor.** No real local currency has moved on Stellar. | A third party. The SEP path itself is no longer the gap — it has run end to end against Stellar's own Anchor Platform. What is missing is a licensed counterparty. | Weeks, and they are not ours |
-| **No mainnet run.** The code paths are identical; nothing has run on Stellar mainnet. | Needs a funded mainnet account and, to mean anything, an anchor. | — |
+| **No mainnet payout.** The reference itself ran on Stellar mainnet on 29 Dec 2026 (ledger 66246348); no payout, anchor or local currency has. | Needs an anchor to mean anything beyond the reference. | — |
 | **SEP-6 collections are unimplemented.** `openCollection` checks the anchor publishes a `TRANSFER_SERVER` and then raises. | Deliberate: no signed anchor has exercised the flow, and guessing it would be worse than refusing. | 2–3 days once an anchor exists |
 | **The read-only reconciler has no entry point.** `reconcileReadOnly`, `exceptions` and `readOnlyCsv` are written and tested, but no command runs them; `watch:report` reconciles against the ledger, never against a company's own payout records. | Nothing. ADR 0011 calls read-only the first product, so this is the widest gap between what is promised and what can be run. | 1–2 days |
 | **MGUSD, PYUSD and USDT issuers are unset** in `STELLAR_ISSUERS`. Asking for one raises an error naming the missing issuer. | Each must be verified against that issuer's own published `stellar.toml` first. | 1–2 hours |

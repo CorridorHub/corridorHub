@@ -81,6 +81,6 @@ Every row links to what backs it. Nothing here claims mainnet.
 | **The `cctp.transfer` leg** | **Built, not run on mainnet** | Inbound USDC burned on a spoke arrives on the hub, with compensation (`cctpTransferLeg`); testnet routes still use `bridge.simulated`, whose Stellar side is real |
 | **MGUSD, PYUSD, USDT issuers** | **Unset on purpose** | Each stays unset until verified against the issuer's own `stellar.toml` |
 | **Treasury console** | **Built** | Six read-only panels over the ledger and the saga tables; `pnpm console:serve`. Chain-side reconciliation stays with `pnpm watch:report`, because an observer advances cursors the console must not consume |
-| **A mainnet run** | **Not done** | Code paths are identical; nothing has run on Stellar mainnet |
+| **A mainnet payout** | **Partly done** | The reference made one real pubnet transaction on 29 Dec 2026 ([ledger 66246348](https://stellar.expert/explorer/public/tx/d397555f34e994af79375502714a18b16b389ab4b45a227fd55c4df58ce9fd10)). No payout, anchor or local currency has run on Stellar mainnet |
 
 See the [Roadmap](/status/roadmap) for what comes next, and the [ten-minute review](/start/ten-minute-review) if you are judging the work rather than using it.

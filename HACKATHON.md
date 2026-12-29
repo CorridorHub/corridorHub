@@ -131,8 +131,12 @@ The judging rules ask us to say so, and this is the part that matters most.
 - **No anchor is signed.** No real local currency has ever moved on Stellar through Corridor.
   The anchor in the sandbox is a mock, and the new sandbox confirmation route exists precisely
   because there is no anchor to confirm funding for real. This is the gap, not a detail.
-- **Nothing has run on Stellar mainnet.** The code paths are identical and the network is a
-  setting, but no mainnet run has happened. Where this submission says testnet, it means testnet.
+- **Only the reference has run on Stellar mainnet.** On 29 December 2026 a Corridor Reference
+  made one real pubnet transaction and decoded back out of it intact
+  ([ledger 66246348](https://stellar.expert/explorer/public/tx/d397555f34e994af79375502714a18b16b389ab4b45a227fd55c4df58ce9fd10),
+  `memo_type: hash`, 32 bytes, fee 0.00001 XLM). That proves the reference on mainnet and nothing
+  more: no payout, no anchor and no local currency has run there. Everywhere else in this
+  submission, testnet means testnet.
 - **Corridor has delivered real money on Tempo, not on Stellar.** On 11 October 2026 it paid
   ₦3,891.48 into a Nigerian bank 74 seconds after 2.90 USDC.e left a vault, on Tempo mainnet.
   That is a different repository (`github.com/Udoka-AM/corridor`) and is not part of this
