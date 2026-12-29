@@ -54,12 +54,12 @@ never leaves it.** A run looks like this:
 ```
 sandbox https://sandbox.corridorfinance.tech — Stellar testnet, settling in XLM
 
-1. app app_01a2bfd94d437582beda73078a6c4937 on the sandbox plan
-2. GBGWSP45MVHI3VNKXSSBSUCAN4GYYS3M3CW7TOXDGY4GKGMUML4AMPXU funded by Friendbot
-3. payout wd_01a2bfd95efa7a4daf2c4c95931cf428: submitted, 64450 KES minor units
-   reference 0x020101290001a2bfd95efa7a4daf2c4c95931cf428917674e27cffe2f481af26
+1. app app_01a2c00626917f2c95d57a634f3d6c9a on the sandbox plan
+2. GAUWKXK4FWP7DTZPW3KM36MA4PU26FTXT57YQUSBUFZ4DCFVAMSSDQSI funded by Friendbot
+3. payout wd_01a2c006502c7f5cb27b52a60e3a0b2d: submitted, 64450 KES minor units
+   reference 0x020101290001a2c006502c7f5cb27b52a60e3a0b2d375f6efe858306748725de
    funding tx, signed by you and fee-bumped by Ramp
-   7e04a4a7542f3f7f20fefc7d5672ea51a43354fdffb441411bdc3392d4f3cfe9
+   7ce897c44648f2bd251082e17c38726219d23c098bf9cc9b1a965841ef59fb00
 4. waiting for the chain, then confirming as a signed anchor would…
 5. payout completed
 ```
