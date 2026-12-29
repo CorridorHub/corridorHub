@@ -9,6 +9,11 @@ This repository is the **Stellar-native** half: **Corridor Hub**, which reaches 
 SEP-10/12/31/38, and **Corridor Ramp**, a hosted multi-tenant payout API and TypeScript SDK on
 the same core.
 
+The Corridor Reference is proven on Stellar mainnet — one real pubnet transaction,
+`memo_type: hash`, 32 bytes, verifiable against Horizon by anyone
+([ledger 66246348](https://stellar.expert/explorer/public/tx/d397555f34e994af79375502714a18b16b389ab4b45a227fd55c4df58ce9fd10)).
+The payout engine runs end to end on testnet, because no anchor is signed yet.
+
 ---
 
 ## Read this part first: what is new, and what is not
@@ -24,7 +29,8 @@ submission asks you to score the rest.
 | A sandbox anchor confirmation, so anyone can run a payout to `completed` on testnet without a signed anchor, with three tests covering the gate that keeps it off any deployment with a real anchor | `253a763` |
 | PGlite loaded only when it is used, so a deployment on a real Postgres no longer carries an embedded WASM Postgres in memory | `8a22222` |
 | Three stale "not built" rows corrected in the docs — `stellar.pathPayment`, `cctp.transfer` and the treasury console are all built, and two pages disagreed with each other | `83275c9` |
-| A public testnet sandbox anyone can run a payout against, and `pnpm sandbox:payout`, the one command that does it from your own machine with a key you generate | this commit |
+| A public testnet sandbox anyone can run a payout against, and `pnpm sandbox:payout`, the one command that does it from your own machine with a key you generate | `d716c00`, `4f0fa7a` |
+| The first Corridor Reference on **Stellar mainnet**, read back off Horizon and decoded whole, with the docs narrowed to say only the reference ran there — not a payout | `358a94f` |
 
 **Everything else predates it** — the saga engine, the 32-byte reference, the double-entry
 ledger, the SEP anchor adapter, the route planner, Ramp, the SDK and 301 tests. `git log` is the
