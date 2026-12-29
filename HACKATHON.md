@@ -68,6 +68,14 @@ The sandbox settles in **XLM**, so Friendbot is all you need. A deployment settl
 is the same code path and one environment variable. The anchor is a mock, which is exactly why
 step 4 exists — see [what is mocked](#what-is-mocked-and-what-is-not-done).
 
+If our sandbox is down, do not take our word for any of it — run the same thing against your own,
+which the script tells you how to do:
+
+```bash
+RAMP_ASSET=XLM pnpm ramp:serve               # in one terminal
+pnpm sandbox:payout http://localhost:8787    # in another
+```
+
 ### Or run the whole thing yourself
 
 ```bash
