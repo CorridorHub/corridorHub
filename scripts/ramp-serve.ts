@@ -10,17 +10,31 @@
  * DATABASE_URL (a Postgres server; otherwise PGlite in RAMP_DATA_DIR),
  * RAMP_RATE_LIMIT (requests per minute per API key, 600).
  */
-import { rampServer } from "@corridor/ramp";
+import { RampError, rampServer } from "@corridor/ramp";
 import { NETWORK } from "./runtime.ts";
 import { RAMP_ASSET, openRamp } from "./ramp-env.ts";
 
 const port = Number(process.env.RAMP_PORT ?? 8787);
 const publicUrl = process.env.RAMP_PUBLIC_URL ?? `http://localhost:${port}`;
-const { ramp, sponsor, anchor } = await openRamp({ publicUrl, dataDir: process.env.RAMP_DATA_DIR ?? ".data/ramp", partnerWebhookBase: publicUrl });
+const { ramp, sponsor, anchor, mock } = await openRamp({ publicUrl, dataDir: process.env.RAMP_DATA_DIR ?? ".data/ramp", partnerWebhookBase: publicUrl });
 
 const server = rampServer(ramp, {
   adminToken: process.env.RAMP_ADMIN_TOKEN,
   selfServeSignup: NETWORK === "testnet",
+  // Only with the mock anchor on testnet: a caller with no anchor of their own
+  // can confirm the funding a signed anchor would have reported, and watch the
+  // payout reach `completed`. Never registered against a real SEP anchor.
+  sandboxAnchor:
+    mock && NETWORK === "testnet"
+      ? async (caller, orderId) => {
+          const order = await ramp.getOrder(caller, orderId);
+          if (order.kind !== "withdrawal") throw new RampError("invalid_request", `${orderId} is not a withdrawal`);
+          if (!order.chain) throw new RampError("conflict", "the chain does not show this order's funding yet; retry in a few seconds");
+          await mock.observeFunding(order.partnerOrderId, order.chain.txHash);
+          await ramp.reconcile();
+          return ramp.getOrder(caller, orderId);
+        }
+      : undefined,
   rateLimit: { requestsPerMinute: Number(process.env.RAMP_RATE_LIMIT ?? 600) },
   // Route templates, status and ids only: the handler never passes headers or bodies to the log.
   log: (entry) => console.log(JSON.stringify(entry)),
@@ -36,4 +50,5 @@ server.listen(port, () => {
   console.log(`Ramp API on ${publicUrl} (${NETWORK}, settling in ${RAMP_ASSET})`);
   console.log(`sponsor ${sponsor.address}, anchor ${anchor.id}`);
   if (NETWORK === "testnet") console.log(`sandbox signup: curl -X POST ${publicUrl}/v1/signup -H 'content-type: application/json' -d '{"name":"My app"}'`);
+  if (mock && NETWORK === "testnet") console.log("sandbox anchor: POST /v1/sandbox/anchor/confirm {\"orderId\"} stands in for a signed anchor");
 });

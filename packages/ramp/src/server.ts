@@ -19,6 +19,13 @@ export interface RampServerOptions {
   adminToken?: string;
   /** Let anyone create a free sandbox app with `POST /v1/signup` (testnet only). */
   selfServeSignup?: boolean;
+  /**
+   * Testnet sandbox only: let the caller play the anchor and confirm it has
+   * seen an order's funding, which a signed anchor would report itself.
+   * Registers `POST /v1/sandbox/anchor/confirm`. Omitted, the route does not
+   * exist, so a deployment with a real anchor can never be nudged by hand.
+   */
+  sandboxAnchor?: (caller: Caller, orderId: string) => Promise<RampOrder>;
   bodyLimit?: number;
   /** Per-API-key request budget (token bucket). Default 600/min; `false` disables it. */
   rateLimit?: { requestsPerMinute: number } | false;
@@ -177,6 +184,14 @@ export function rampHandler(ramp: RampService, opts: RampServerOptions = {}) {
     orderView(await ramp.submitWithdrawal(await caller(), params[0]!, str(body.signedXdr, "signedXdr"))),
   );
   on("GET", "/v1/withdrawals/:id", async ({ caller, params }) => orderView(await kindOf(await ramp.getOrder(await caller(), params[0]!), "withdrawal")));
+
+  // Sandbox only. An order settles from what the chain shows (ADR 0008); this
+  // supplies the other half a signed anchor would send, so the sandbox can run
+  // a payout to `completed` without one.
+  on("POST", "/v1/sandbox/anchor/confirm", async ({ caller, body }) => {
+    if (!opts.sandboxAnchor) throw new RampError("forbidden", "the sandbox anchor is disabled");
+    return orderView(await opts.sandboxAnchor(await caller(), str(body.orderId, "orderId")));
+  });
 
   // The Tron lane is registered before the generic deposit routes: the first
   // matching pattern wins, and `/v1/deposits/:id` would otherwise swallow

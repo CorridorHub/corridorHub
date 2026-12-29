@@ -1780,6 +1780,55 @@
           }
         ]
       }
+    },
+    "/v1/sandbox/anchor/confirm": {
+      "post": {
+        "summary": "Sandbox only: confirm an order's funding as the anchor would",
+        "tags": [
+          "Withdrawals"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "description": "Stands in for the half a signed anchor would report, so a testnet sandbox can run a payout through to `completed` without one. The chain half is unchanged: the order still settles only from what Horizon shows (ADR 0008), so this answers 409 until the funding payment is visible. Answers 403 wherever the sandbox anchor is not configured, which is every deployment with a real anchor.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "orderId": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "orderId"
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
