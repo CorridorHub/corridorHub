@@ -14,6 +14,8 @@ The Corridor Reference is proven on Stellar mainnet — one real pubnet transact
 ([ledger 66246348](https://stellar.expert/explorer/public/tx/d397555f34e994af79375502714a18b16b389ab4b45a227fd55c4df58ce9fd10)).
 The payout engine runs end to end on testnet, because no anchor is signed yet.
 
+**Submission:** [dorahacks.io/build/57401](https://dorahacks.io/build/57401) · [public testnet sandbox](https://sandbox.corridorfinance.tech/v1/health) · [docs](https://docs.corridorfinance.tech)
+
 ---
 
 ## Read this part first: what is new, and what is not
