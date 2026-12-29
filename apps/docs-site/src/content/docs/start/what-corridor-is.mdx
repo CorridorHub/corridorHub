@@ -78,9 +78,9 @@ Every row links to what backs it. Nothing here claims mainnet.
 | Issuer-neutral stablecoins | **Built** | USDC, USDT, PYUSD, MGUSD and EURC each booked in their own asset, matched on code *and* issuer |
 | **A signed anchor** | **Not done** | No real local currency has moved on Stellar |
 | **SEP-6 collections** | **Not built** | `openCollection` raises rather than guessing at the flow |
-| **The `cctp.transfer` leg** | **Not built** | Declared in the route graph; testnet uses `bridge.simulated`, whose Stellar side is real |
+| **The `cctp.transfer` leg** | **Built, not run on mainnet** | Inbound USDC burned on a spoke arrives on the hub, with compensation (`cctpTransferLeg`); testnet routes still use `bridge.simulated`, whose Stellar side is real |
 | **MGUSD, PYUSD, USDT issuers** | **Unset on purpose** | Each stays unset until verified against the issuer's own `stellar.toml` |
-| **Treasury console** | **Not built for Stellar** | The prototype's console read Tempo and Solana and was removed; `pnpm watch:report` covers the read-only reporting |
+| **Treasury console** | **Built** | Six read-only panels over the ledger and the saga tables; `pnpm console:serve`. Chain-side reconciliation stays with `pnpm watch:report`, because an observer advances cursors the console must not consume |
 | **A mainnet run** | **Not done** | Code paths are identical; nothing has run on Stellar mainnet |
 
 See the [Roadmap](/status/roadmap) for what comes next, and the [ten-minute review](/start/ten-minute-review) if you are judging the work rather than using it.

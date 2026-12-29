@@ -78,7 +78,7 @@ Apps, API keys, quotes, sponsored onboarding, user-signed payouts, collections, 
 |---|---|---|
 | **A signed anchor** | Nobody has signed one | A design partner or an anchor agreeing to a testnet integration. Everything below is downstream of this |
 | **SEP-6 collections** | No signed anchor has exercised the flow, so it would be a guess | The first collecting anchor, then the deposit flow behind `openCollection` |
-| **`stellar.pathPayment`** | The planner produces the edge; the leg is unwritten | Writing it, so a balance in EURC or MGUSD can fund a payout |
+| **`stellar.pathPayment`** | Built: on-ledger FX between two issued assets over Stellar's own DEX (`stellarPathPaymentLeg`), so a balance in EURC or MGUSD can fund a payout. Route edges exist for EURC↔USDC and MGUSD↔USDC | A mainnet run, and the MGUSD issuer verified against its own `stellar.toml` |
 | **MGUSD, PYUSD, USDT issuers** | Unset until each is verified against the issuer's own `stellar.toml` | Verification, or a deployment supplying its own with `CORRIDOR_STELLAR_ISSUER_…` |
 | **A treasury console** | Built: six read-only panels over the ledger and the saga tables — corridor board, pre-funding forecast, venue balances and clearing nets, settlement timeline, exceptions queue, booked fees. `pnpm console:serve` | Chain-side reconciliation, which stays with `watch:report` because an observer advances cursors the console must not consume |
 | **A mainnet run** | No anchor, no customer, nothing to run | A signed anchor and a design partner |
