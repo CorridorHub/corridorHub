@@ -6,6 +6,8 @@ Corridor is the payment ledger and router that licensed payment companies run in
 
 Corridor runs on two settlement networks: **Tempo**, where it has delivered real local currency on mainnet, and **Stellar**, which this repository is built for.
 
+> **Judging Stellar Hacks: Full Orbit?** Start with [HACKATHON.md](HACKATHON.md): what was built during the hackathon window, what predates it, and how to verify either in one command.
+
 ---
 
 ## Where this stands
@@ -19,7 +21,7 @@ read back 0.1 XLM with the same reference, decoded out of MEMO_HASH
 ledger 5241532 · 2026-10-17T10:00:47Z
 ```
 
-Reproduce it with `pnpm stellar:wallets && pnpm stellar:smoke`, then `pnpm stellar:payout` for the full saga. For the SEP path against a server Corridor does not control, `./examples/anchor/up.sh` brings up Stellar's own Anchor Platform as a receiving SEP-31 anchor and the same payout runs against it. 298 tests cover the venue, the planner, the ledger, the saga, the SEP anchor adapter, Ramp and its SDK, the CCTP and Tron lanes, the signers and the treasury console.
+Reproduce it with `pnpm stellar:wallets && pnpm stellar:smoke`, then `pnpm stellar:payout` for the full saga. For the SEP path against a server Corridor does not control, `./examples/anchor/up.sh` brings up Stellar's own Anchor Platform as a receiving SEP-31 anchor and the same payout runs against it. 301 tests cover the venue, the planner, the ledger, the saga, the SEP anchor adapter, Ramp and its SDK, the CCTP and Tron lanes, the signers and the treasury console.
 
 On Tempo, Corridor paid ₦3,891.48 into a Nigerian bank account 74 seconds after 2.90 USDC.e left a vault, on 11 October 2026, on mainnet. That build lives in its own repository (github.com/Udoka-AM/corridor); this one is the Stellar-native Hub and Ramp, built alongside it to reach the Stellar ecosystem.
 
@@ -71,7 +73,7 @@ Architecture in depth: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). What is bui
 
 ```bash
 pnpm install
-pnpm test                 # 298 tests, no network
+pnpm test                 # 301 tests, no network
 pnpm stellar:wallets      # creates and funds two testnet vaults
 pnpm stellar:smoke        # a real payment, with the reference read back off the network
 pnpm stellar:payout       # the whole saga: route, reserve, fund the anchor, book it
