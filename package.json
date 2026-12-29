@@ -12,6 +12,7 @@
     "watch:report": "tsx scripts/watch-report.ts",
     "ramp:serve": "tsx scripts/ramp-serve.ts",
     "ramp:demo": "tsx scripts/ramp-demo.ts",
+    "sandbox:payout": "tsx scripts/sandbox-payout.ts",
     "docs:check": "tsx scripts/docs-check.ts",
     "openapi:check": "vitest run packages/ramp/src/openapi.test.ts",
     "ramp:mcp": "tsx scripts/ramp-mcp.ts",

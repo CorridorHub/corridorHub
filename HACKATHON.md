@@ -24,6 +24,7 @@ submission asks you to score the rest.
 | A sandbox anchor confirmation, so anyone can run a payout to `completed` on testnet without a signed anchor, with three tests covering the gate that keeps it off any deployment with a real anchor | `253a763` |
 | PGlite loaded only when it is used, so a deployment on a real Postgres no longer carries an embedded WASM Postgres in memory | `8a22222` |
 | Three stale "not built" rows corrected in the docs — `stellar.pathPayment`, `cctp.transfer` and the treasury console are all built, and two pages disagreed with each other | `83275c9` |
+| A public testnet sandbox anyone can run a payout against, and `pnpm sandbox:payout`, the one command that does it from your own machine with a key you generate | this commit |
 
 **Everything else predates it** — the saga engine, the 32-byte reference, the double-entry
 ledger, the SEP anchor adapter, the route planner, Ramp, the SDK and 301 tests. `git log` is the
@@ -36,6 +37,38 @@ window is the part that lets you verify it without us.**
 ## Verify it yourself
 
 Nothing below needs an account, a key from us, or money.
+
+### The fastest path: run a payout against the public sandbox
+
+```bash
+git clone https://github.com/CorridorHub/corridorHub && cd corridorHub
+pnpm install
+pnpm sandbox:payout
+```
+
+That points at a Corridor Ramp sandbox we host on Stellar testnet. It signs up an app, funds a
+fresh account from Friendbot, pays out to a bank account, stands in for the anchor confirming the
+funding, and waits for the order to complete. **The signing key is generated on your machine and
+never leaves it.** A run looks like this:
+
+```
+sandbox https://sandbox.corridorfinance.tech — Stellar testnet, settling in XLM
+
+1. app app_01a2bfd94d437582beda73078a6c4937 on the sandbox plan
+2. GBGWSP45MVHI3VNKXSSBSUCAN4GYYS3M3CW7TOXDGY4GKGMUML4AMPXU funded by Friendbot
+3. payout wd_01a2bfd95efa7a4daf2c4c95931cf428: submitted, 64450 KES minor units
+   reference 0x020101290001a2bfd95efa7a4daf2c4c95931cf428917674e27cffe2f481af26
+   funding tx, signed by you and fee-bumped by Ramp
+   7e04a4a7542f3f7f20fefc7d5672ea51a43354fdffb441411bdc3392d4f3cfe9
+4. waiting for the chain, then confirming as a signed anchor would…
+5. payout completed
+```
+
+The sandbox settles in **XLM**, so Friendbot is all you need. A deployment settles in USDC, which
+is the same code path and one environment variable. The anchor is a mock, which is exactly why
+step 4 exists — see [what is mocked](#what-is-mocked-and-what-is-not-done).
+
+### Or run the whole thing yourself
 
 ```bash
 git clone https://github.com/CorridorHub/corridorHub && cd corridorHub
